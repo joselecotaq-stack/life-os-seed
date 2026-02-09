@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary antialiased;
+    /* Optional: smoother rendering on mac */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1 {
+    @apply font-garamond font-bold text-[32px] tracking-tight;
+  }
+
+  h2 {
+    @apply font-garamond font-medium text-[24px];
+  }
+
+  h3 {
+    @apply font-garamond font-normal text-[18px];
+  }
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-surface;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-hover rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary;
+}
+
+/* Health Trackers Grid - 2x2 Layout */
+.health-trackers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  max-height: calc(100vh - 200px);
+}
+
+@media (max-width: 1200px) {
+  .health-trackers-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    height: auto;
+    min-height: 800px;
+  }
+}
+
+@media (max-width: 768px) {
+  .health-trackers-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    min-height: auto;
+  }
+}
+
+/* Pill Card Styles */
+.pill-card {
+  padding: 24px;
+  background: #2A2A2A;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pill-card:hover {
+  transform: scale(1.02);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.card-header .emoji {
+  font-size: 24px;
+}
+
+.card-header .title {
+  font-family: 'EB Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #F5F1E8;
+}
+
+.card-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stat-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.stat-main .emoji-large {
+  font-size: 32px;
+}
+
+.stat-main .value-large {
+  font-size: 32px;
+  font-weight: 700;
+  color: #D4AF37;
+}
+
+.stat-main .label,
+.stat-secondary .label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #999;
+}
+
+.stat-main .value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #F5F1E8;
+  margin-left: auto;
+}
+
+.stat-secondary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-secondary .value {
+  font-size: 16px;
+  font-weight: 500;
+  color: #F5F1E8;
+}
